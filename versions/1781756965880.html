@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Executive Ai Agent Playbook",
+  "schemaVersion": 1,
+  "description": "The Executive AI Agent Playbook — a browsable, MECE database of 121 use cases across 15 categories (3 tiers) where a C-suite leader can deploy AI agents in professional and personal life. Search, filter by autonomy level, navigate by category. Static content; no live connectors."
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Executive AI Agent Playbook</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1a1d24; --ink-soft:#475065; --ink-faint:#7a8295;
+  --line:#e4e2dc; --line-soft:#eeece6; --accent:#1f3a5f; --accent-2:#2f6f6a; --gold:#9a6b2f;
+  --t1:#1f3a5f; --t2:#2f6f6a; --t3:#7a4a78; --t4:#9a6b2f; --t5:#8a3324; --t6:#3a6b45;
+  --assist:#5b6370; --copilot:#2f6f6a; --auto:#9a3b3b;
+  --shadow:0 1px 2px rgba(20,25,40,.05),0 6px 22px rgba(20,25,40,.06);
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.1px}
+header.hero{background:linear-gradient(180deg,#16263d 0%,#1f3a5f 100%);color:#f4f2ec;padding:40px 0 30px;border-bottom:3px solid var(--gold)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c8b896;font-weight:600;margin:0 0 10px}
+header.hero h1{font-size:34px;line-height:1.12;margin:0 0 12px;color:#fff}
+header.hero p.lede{font-size:16px;line-height:1.6;color:#d7dbe2;max-width:780px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px}
+.stat{display:flex;flex-direction:column}
+.stat b{font-family:Georgia,serif;font-size:26px;color:#fff;line-height:1}
+.stat span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#aab4c4;margin-top:5px}
+.framing{background:var(--panel);border-bottom:1px solid var(--line)}
+.framing .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;padding:26px 22px}
+.framing h2{font-size:16px;margin:0 0 8px;color:var(--accent)}
+.framing p{margin:0 0 10px;color:var(--ink-soft);font-size:14px}
+.rules{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.rules h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:0 0 10px;font-family:-apple-system,sans-serif;font-weight:700}
+.rules ol{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13px}
+.rules li{margin-bottom:6px} .rules b{color:var(--ink)}
+.controls{position:sticky;top:0;z-index:30;background:rgba(246,245,242,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0}
+.controls .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#search{flex:1;min-width:230px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+#search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,58,95,.12)}
+.seg{display:flex;gap:4px;background:#ece9e2;border-radius:8px;padding:3px}
+.seg button{border:none;background:transparent;padding:7px 12px;border-radius:6px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;font-weight:600}
+.seg button.on{background:#fff;color:var(--accent);box-shadow:var(--shadow)}
+.count-live{font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
+.tiernav{padding:16px 0 4px}
+.tierlabel{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip .n{color:var(--ink-faint);font-size:11px}
+main{padding:18px 0 60px}
+.cat{margin-top:30px;scroll-margin-top:140px}
+.cat-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:9px;margin-bottom:4px}
+.cat-num{font-family:Georgia,serif;font-size:22px;color:var(--ink-faint);font-weight:600;min-width:34px}
+.cat-head h2{font-size:21px;margin:0;color:var(--ink);flex:1}
+.cat-rule{font-size:12.5px;color:var(--ink-faint);font-style:italic;max-width:340px;text-align:right}
+.cat-tierbadge{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:5px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.12s}
+.card:hover{border-color:#cdd4de;transform:translateY(-1px)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.card .id{font-size:11px;color:var(--ink-faint);font-weight:700;letter-spacing:.04em}
+.card h3{font-size:15.5px;margin:0 0 8px;color:var(--ink);line-height:1.3;font-family:-apple-system,sans-serif;font-weight:700}
+.card .what{font-size:13.5px;color:var(--ink-soft);margin:0 0 9px}
+.card .ex{font-size:12px;color:var(--ink-faint);margin:0 0 11px;line-height:1.45;font-style:italic}
+.card .value{font-size:12.5px;color:var(--ink);background:#f7f9fb;border-left:3px solid var(--accent-2);padding:8px 11px;border-radius:0 7px 7px 0;margin-top:auto}
+.card .value b{color:var(--accent-2);font-weight:700}
+.badge{font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;color:#fff}
+.b-assist{background:var(--assist)} .b-copilot{background:var(--copilot)} .b-auto{background:var(--auto)}
+.empty{text-align:center;color:var(--ink-faint);padding:50px 0;font-size:15px;display:none}
+.biblio{margin-top:10px}
+.bibgroup{margin-top:18px}
+.bibgroup h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin:0 0 8px;font-family:-apple-system,sans-serif;font-weight:700}
+.biblist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:7px}
+.bibitem{font-size:12.5px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;line-height:1.4}
+.bibitem a{color:var(--accent);text-decoration:none;font-weight:600}
+.bibitem a:hover{text-decoration:underline}
+.bibitem .src{color:var(--ink-faint);font-size:11px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:24px 0;color:var(--ink-faint);font-size:12px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer a{color:var(--accent)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ink-soft)}
+.legend .badge{font-size:9.5px}
+@media(max-width:720px){.framing .wrap{grid-template-columns:1fr}header.hero h1{font-size:27px}.cat-rule{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Perameta · Strategy Brief</p>
+    <h1>The Executive AI Agent Playbook</h1>
+    <p class="lede">Where a C-suite leader can put AI agents to work, mapped top-down and de-duplicated so every use case earns its place. This edition is pruned to the high-value moves a sitting CEO would actually recognise, each one carrying a concrete example or a named proof point. Browse by category, filter by how much autonomy you hand over.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-cases">—</b><span>High-value use cases</span></div>
+      <div class="stat"><b id="s-cats">21</b><span>Categories</span></div>
+      <div class="stat"><b>7</b><span>Tiers</span></div>
+      <div class="stat"><b id="s-fr">—</b><span>Sources cited</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="framing">
+  <div class="wrap">
+    <div>
+      <h2>How to read this</h2>
+      <p>Each card names a job an agent can do, in plain language, with a concrete example (the italic line) and the executive payoff. The structure runs as a narrative: <b>your daily leverage</b>, then <b>running the enterprise</b> by function, then <b>sustaining the leader</b>, then <b>the agentic operating layer</b> that makes autonomy safe, then <b>reinventing the enterprise</b> around agents. <b style="color:var(--t6)">Tier 6</b> drops to ground level: the individual, build-it-yourself automations people actually share on Zapier, n8n, GitHub, CrewAI, and OpenClaw, with the tool pattern in each example. <b style="color:var(--t5)">Tier 7</b> is kept deliberately separate: a small set of solo and small-business operations (invoicing, clients, orders, books) flagged as business, not personal.</p>
+      <p style="font-size:12.5px;color:var(--ink-faint);margin-top:4px">Proof points are drawn from primary company disclosures and tier-one research (McKinsey, BCG, Gartner, IDC, Stanford HAI) and named deployments (Klarna, JPMorgan, BMW, Walmart, Vistra, Insilico). Vendor-reported figures are directional and worth validating in your own environment before they go in front of a board.</p>
+    </div>
+    <div class="rules">
+      <h3>The bar every case had to clear</h3>
+      <ol>
+        <li><b>CEO-relevant</b>: a leader would say "yes, I'd use an agent for that, and it matters." Clerical and consumer-grade items were cut.</li>
+        <li><b>Non-repetitive</b>: overlapping cases were merged into one stronger card.</li>
+        <li><b>High-fidelity</b>: every card states a specific action and a credible, often quantified, payoff.</li>
+        <li><b>One home</b>: the tiers are MECE, so each use case sits in exactly one category.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="wrap">
+    <input id="search" type="text" placeholder="Search use cases, e.g. M&A, pricing, fraud, succession, war-game, treasury…" autocomplete="off">
+    <div class="seg" id="autofilter">
+      <button data-a="all" class="on">All autonomy</button>
+      <button data-a="Assist">Assist</button>
+      <button data-a="Co-pilot">Co-pilot</button>
+      <button data-a="Autonomous">Autonomous</button>
+    </div>
+    <span class="count-live" id="countlive"></span>
+  </div>
+</div>
+
+<div class="wrap tiernav" id="tiernav"></div>
+
+<main class="wrap">
+  <div id="cats"></div>
+  <div class="empty" id="empty">No use cases match that filter. Try a broader term.</div>
+
+  <section class="biblio" id="biblio">
+    <div class="cat-head" style="margin-top:34px">
+      <span class="cat-tierbadge" style="background:var(--gold)">Evidence base</span>
+      <h2 style="flex:1">Sources &amp; further reading</h2>
+    </div>
+    <p style="color:var(--ink-soft);font-size:13.5px;max-width:780px;margin:12px 0 4px">Built by reading across <b id="bib-count">—</b> resources: business cases and ROI evidence, research papers, open-source repositories, institutional white papers, venture analysis, and practitioner reporting.</p>
+    <div id="biblist"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legend">
+      <span style="font-weight:700;color:var(--ink)">Autonomy:</span>
+      <span><span class="badge b-assist">Assist</span> you drive, agent supports</span>
+      <span><span class="badge b-copilot">Co-pilot</span> agent does most, you approve</span>
+      <span><span class="badge b-auto">Autonomous</span> agent runs end-to-end within guardrails</span>
+    </div>
+    <div>Prepared by Perameta · Pruned for value, sourced for credibility, structured MECE.</div>
+  </div>
+</footer>
+
+<script>
+const TIERS = [
+  {id:'t1', label:'Tier 1 · Daily leverage', color:'var(--t1)'},
+  {id:'t2', label:'Tier 2 · Running the enterprise', color:'var(--t2)'},
+  {id:'t3', label:'Tier 3 · Sustaining the leader', color:'var(--t3)'},
+  {id:'t4', label:'Tier 4 · The agentic operating layer', color:'var(--t4)'},
+  {id:'t5', label:'Tier 5 · Reinventing the enterprise', color:'var(--t5)'},
+  {id:'t6', label:'Tier 6 · Individual & maker automations', color:'var(--t6)'},
+  {id:'t7', label:'Tier 7 · Sample business agents (solo & small business)', color:'var(--t5)'}
+];
+const CATS = [
+  {n:1,tier:'t1',name:'Communications & Correspondence',rule:'Async messages and correspondence at executive volume.'},
+  {n:2,tier:'t1',name:'Meetings & Calendar',rule:'Anything bound to a meeting, or to defending and allocating your time.'},
+  {n:3,tier:'t1',name:'Intelligence & Briefings',rule:'Inbound sensing: what do I need to know?'},
+  {n:4,tier:'t1',name:'Decision Support & Strategic Analysis',rule:'Outbound reasoning: what should I do?'},
+  {n:5,tier:'t1',name:'Writing, Documents & Narrative',rule:'Producing the internal artifact or argument.'},
+  {n:6,tier:'t2',name:'People, Talent & Culture',rule:'The workforce: hiring, developing, retaining, organising.'},
+  {n:7,tier:'t2',name:'Finance, Capital & Deal-Making',rule:'Money in, money out, the close, capital, and M&A.'},
+  {n:8,tier:'t2',name:'Customers, Growth & Markets',rule:'Demand, revenue, brand, and the outside commercial world.'},
+  {n:9,tier:'t2',name:'Product, Operations & Supply Chain',rule:'Building and delivering the product or service.'},
+  {n:10,tier:'t2',name:'Technology, Engineering & IT',rule:'The software, infrastructure, and security estate.'},
+  {n:11,tier:'t2',name:'Governance, Risk, Legal & Crisis',rule:'Obligations, downside protection, and the response when it goes wrong.'},
+  {n:12,tier:'t3',name:'Performance, Energy & Resilience',rule:'The leader’s own capacity to perform and endure.'},
+  {n:13,tier:'t3',name:'Reputation, Brand & Influence',rule:'The leader’s public voice, profile, and protection.'},
+  {n:14,tier:'t3',name:'Learning & Judgment',rule:'Compounding the leader’s knowledge and decision quality.'},
+  {n:15,tier:'t3',name:'Personal Operations, Family & Wealth',rule:'Private life, family, and personal wealth, run with discretion.'},
+  {n:16,tier:'t4',name:'Orchestrating Your Agent Workforce',rule:'Tasking and supervising agents as a managed team.'},
+  {n:17,tier:'t4',name:'Autonomous Action & Agentic Commerce',rule:'Agents that transact and act in the real world within guardrails.'},
+  {n:18,tier:'t4',name:'Simulation, Foresight & Rehearsal',rule:'Agents that model people and run consequences forward.'},
+  {n:19,tier:'t4',name:'Durable Memory & Decision Provenance',rule:'Persistent, queryable, auditable record of judgment and relationships.'},
+  {n:20,tier:'t4',name:'Agent Trust, Security & Control',rule:'Guardrails, permissions, and oversight for agent autonomy.'},
+  {n:21,tier:'t5',name:'The Agentic Enterprise: Org Redesign',rule:'Rebuilding the company and operating model around agents.'},
+  {n:22,tier:'t6',name:'Personal Inbox, Capture & Admin',rule:'What individuals wire up to clear their own admin and capture.'},
+  {n:23,tier:'t6',name:'Personal Knowledge & Learning',rule:'Turning the firehose into a personal digest and second brain.'},
+  {n:24,tier:'t6',name:'Personal Money & Life Logistics',rule:'Money, household, and life-admin run from a chat thread.'},
+  {n:25,tier:'t6',name:'Solo Brand, Content & Job Hunt',rule:'The one-person growth, content, and career engine.'},
+  {n:26,tier:'t6',name:'Build-Your-Own Assistant & Agents',rule:'The personal "Jarvis": a chat or voice agent over your whole day.'},
+  {n:28,tier:'t6',name:'Web Watchers & Browser Agents',rule:'Agents that watch the web and operate it for you.'},
+  {n:29,tier:'t6',name:'Home, Health & Reflection',rule:'The home, the body, and the weekly review, on autopilot.'},
+  {n:30,tier:'t6',name:'Personal Dev & Maker',rule:'Your own side-project dev chores: standups, reviews, release watching.'},
+  {n:27,tier:'t7',name:'Solo & Small-Business Operations',rule:'Running a one-person business: clients, invoicing, orders, books. Business, not personal.'}
+];
+
+const CASES = [
+// 1 Communications
+{id:'1.1',c:1,t:'Inbox command center',w:'Triages the overnight inbox, routes items to the right owner with context, and summarises long threads so only what needs you surfaces.',ex:'e.g., clears 200 overnight emails down to the 6 that need a decision.',v:'Reclaims the first hour of the day and keeps you out of the CC chain.',a:'Co-pilot'},
+{id:'1.2',c:1,t:'Trusted-tier auto-reply in your voice',w:'Clears the routine ~60% of mail that needs no judgment in your tone and register, escalating the rest.',ex:'e.g., Vodafone’s legal team saved ~4 hours per person per week with an M365 Copilot rollout.',v:'A full inbox handled in minutes, in a consistent personal voice.',a:'Co-pilot'},
+{id:'1.3',c:1,t:'Commitment & promise tracking',w:'Scans outbound mail for promises ("I’ll send that Friday") and creates the reminders to keep them.',ex:'e.g., turns a verbal "let’s circle back next week" into a tracked task.',v:'You keep your word at scale, which compounds into trust.',a:'Autonomous'},
+{id:'1.4',c:1,t:'VIP relationship-aware filtering',w:'Learns who matters, board, top customers, key hires, and guarantees they never get buried.',ex:'e.g., a director’s reply jumps the queue automatically.',v:'Relationship hygiene without conscious effort.',a:'Autonomous'},
+{id:'1.5',c:1,t:'Tone & risk check before send',w:'Flags messages that read as terse, legally exposed, or off-brand before they leave your outbox.',ex:'e.g., catches a reply-all that reveals a pricing concession.',v:'Avoids the message you can never take back.',a:'Assist'},
+// 2 Meetings & Calendar
+{id:'2.1',c:2,t:'Meeting lifecycle agent',w:'Assembles the brief pack before, captures and transcribes during, then extracts decisions, owners, and follow-ups after.',ex:'e.g., Morgan Stanley’s AI Debrief saves advisors ~30 minutes per client meeting, with 98% adoption.',v:'Walk in prepared, stay present, and leave with accountability instead of amnesia.',a:'Co-pilot'},
+{id:'2.2',c:2,t:'Calendar-as-strategy audit',w:'Checks whether your week actually matches your stated priorities, then defends deep-work blocks and prunes low-value meetings.',ex:'e.g., flags that 40% of your week went to a deprioritised initiative.',v:'Time is the CEO’s scarcest capital, spent on purpose.',a:'Assist'},
+{id:'2.3',c:2,t:'Smart scheduling & coordination',w:'Negotiates times across calendars, time zones, and priorities, then books the room or the link.',ex:'e.g., resolves a 9-person cross-timezone meeting in one pass.',v:'Kills the scheduling ping-pong for good.',a:'Autonomous'},
+{id:'2.4',c:2,t:'Cross-meeting decision log',w:'Captures every decision, owner, and deadline across your meetings into one searchable record.',ex:'e.g., answers "who agreed to what?" after a week of back-to-backs.',v:'Nothing agreed in a room quietly evaporates.',a:'Autonomous'},
+// 3 Intelligence & Briefings
+{id:'3.1',c:3,t:'Decision-ready morning brief',w:'A personalised digest tied to your top active bets, not a generic news dump.',ex:'e.g., overnight moves on your three priority initiatives, ranked by what changes a decision.',v:'Full situational awareness in five minutes.',a:'Autonomous'},
+{id:'3.2',c:3,t:'Competitive & regulatory radar',w:'Tracks rivals’ pricing, launches, hiring, and filings plus relevant regulation, and alerts on material moves.',ex:'e.g., flags a competitor price cut and quantifies the share-at-risk before the QBR.',v:'Never blindsided by a competitor or a rule change.',a:'Autonomous'},
+{id:'3.3',c:3,t:'Customer & market sentiment early-warning',w:'Turns reviews, support tickets, NPS, and social into churn and demand signals that feed the forecast.',ex:'e.g., detects a defect theme in support tickets before it shows up in NPS.',v:'Hear the market’s voice early, while you can still act.',a:'Autonomous'},
+{id:'3.4',c:3,t:'Deep-dive research on demand',w:'Produces a cited briefing on any topic, company, or person within minutes.',ex:'e.g., a full primer on an acquisition target overnight.',v:'An analyst on call, day or night.',a:'Co-pilot'},
+{id:'3.5',c:3,t:'Pre-relationship dossiers',w:'Builds a profile on anyone you are about to meet: background, interests, mutual connections, recent activity.',ex:'e.g., a one-pager on a director before a first dinner.',v:'Every introduction starts warm and informed.',a:'Autonomous'},
+{id:'3.6',c:3,t:'Internal business pulse',w:'Synthesises operational signals, metrics, project status, and blockers into a state-of-the-business read.',ex:'e.g., surfaces a slipping launch two weeks before the deadline.',v:'Know what is really happening beneath the executive layer.',a:'Co-pilot'},
+{id:'3.7',c:3,t:'Talent-market & poaching-defense intelligence',w:'Monitors the external talent market and flags rising flight risk on your key people.',ex:'e.g., alerts you when a competitor is hiring directly against your core team.',v:'See the raid coming before the resignation letter.',a:'Co-pilot'},
+// 4 Decision Support
+{id:'4.1',c:4,t:'Scenario & pre-mortem modeling',w:'Runs multiple futures for a strategic move and imagines how it fails, with assumptions and ranges made explicit.',ex:'e.g., models three pricing paths and the failure mode of each.',v:'Decide with the downside mapped, not hidden.',a:'Co-pilot'},
+{id:'4.2',c:4,t:'Options framing & recommendation',w:'Structures a messy decision into clear options, tradeoffs, and a recommended path.',ex:'e.g., turns a build-vs-buy debate into a one-page decision.',v:'Clarity under genuine complexity.',a:'Co-pilot'},
+{id:'4.3',c:4,t:'Adversarial red-team on board-bound calls',w:'Argues the opposite case to stress-test a strategy before capital is committed.',ex:'e.g., attacks the M&A thesis the way a skeptical director would.',v:'Defeat groupthink and find the blind spot.',a:'Assist'},
+{id:'4.4',c:4,t:'Plain-language data Q&A',w:'Ask your dashboards and warehouse questions in words and get answers with charts.',ex:'e.g., "what’s driving the churn spike?" answered and charted in seconds.',v:'Self-serve insight with no analyst queue.',a:'Co-pilot'},
+{id:'4.5',c:4,t:'Strategy memo drafting',w:'Turns a rough thesis into a structured, evidenced strategy document.',ex:'e.g., a six-page market-entry memo from a napkin sketch.',v:'Think on paper, far faster.',a:'Co-pilot'},
+{id:'4.6',c:4,t:'Prioritization & resource tradeoffs',w:'Ranks competing initiatives by impact, effort, and strategic fit.',ex:'e.g., names the three cross-silo processes where agents could lift EBIT over 5% (McKinsey: redesigners are 3.6x likelier to hit it).',v:'Say no to the right things with conviction.',a:'Assist'},
+{id:'4.7',c:4,t:'Load-bearing assumption audit',w:'Surfaces the single assumption that, if wrong, breaks the whole strategy.',ex:'e.g., flags that the plan assumes 20% retention that has never been achieved.',v:'Sharper judgment on the bets that matter most.',a:'Assist'},
+// 5 Writing & Documents
+{id:'5.1',c:5,t:'Board & QBR narrative engine',w:'Assembles the board or review pack from the quarter’s data, with the narrative and talking points.',ex:'e.g., JPMorgan’s LLM Suite drafts earnings-call analysis in ~30 seconds that once took analysts hours.',v:'Cut prep from days to hours, on message every cycle.',a:'Co-pilot'},
+{id:'5.2',c:5,t:'Memo & policy authoring',w:'Drafts internal memos, policies, and announcements in your established voice.',ex:'e.g., a reorg announcement tuned to three different audiences.',v:'Communicate change clearly and quickly.',a:'Co-pilot'},
+{id:'5.3',c:5,t:'Executive summary on demand',w:'Distils long contracts, reports, and decks into a one-page summary.',ex:'e.g., the 80-page diligence report in two minutes.',v:'Absorb what matters without the reading tax.',a:'Autonomous'},
+{id:'5.4',c:5,t:'All-hands & town-hall scripts',w:'Drafts leadership talks tuned to the audience and the moment.',ex:'e.g., a town-hall script that addresses the layoff rumour head-on.',v:'Show up prepared, on-message, and human.',a:'Co-pilot'},
+{id:'5.5',c:5,t:'Knowledge-base synthesis',w:'Merges scattered documents into a single authoritative source of truth.',ex:'e.g., ends the "which version is current?" problem across five folders.',v:'One source of truth instead of five conflicting ones.',a:'Co-pilot'},
+// 6 People, Talent & Culture
+{id:'6.1',c:6,t:'Live bench-strength & succession map',w:'Maintains a current view of flight risk and key-person risk across the top 50 roles.',ex:'e.g., flags a single point of failure in engineering leadership.',v:'Never caught short on a critical role.',a:'Co-pilot'},
+{id:'6.2',c:6,t:'Attrition-risk & retention brief',w:'Scores flight risk from real signals and hands the manager a tenure-aware retention plan.',ex:'e.g., flags a high-performer trending to leave and drafts the counter.',v:'Stop regrettable attrition before the offer letter lands.',a:'Co-pilot'},
+{id:'6.3',c:6,t:'Talent sourcing & screening agent',w:'Sources internally and externally and shortlists across large applicant pools.',ex:'e.g., a documented deployment cut sourcing time 60% and hiring from 47 to 10 days.',v:'Hire better and far faster.',a:'Co-pilot'},
+{id:'6.4',c:6,t:'Performance review synthesis',w:'Aggregates 360 feedback into themes and concrete coaching points.',ex:'e.g., turns 14 reviews into three development priorities.',v:'Fairer, faster, less biased reviews.',a:'Co-pilot'},
+{id:'6.5',c:6,t:'Org sentiment & culture signals',w:'Reads leading attrition and disengagement indicators from real comms patterns, not just surveys.',ex:'e.g., detects disengagement in a business unit a quarter before the survey would.',v:'Catch culture problems while they are still small.',a:'Autonomous'},
+{id:'6.6',c:6,t:'HR helpdesk & onboarding agent',w:'Answers policy and benefits questions and provisions Day-1 access and tasks.',ex:'e.g., 43% of firms already use AI agents for HR (IBM); provisions access before the start date.',v:'Lower cost-to-serve and faster time-to-productivity.',a:'Autonomous'},
+{id:'6.7',c:6,t:'Comp & headcount scenarios',w:'Models compensation and headcount tradeoffs across teams.',ex:'e.g., shows the margin impact of a 10% senior-engineering raise.',v:'People decisions grounded in numbers.',a:'Co-pilot'},
+{id:'6.8',c:6,t:'Workforce & skills-gap analytics',w:'Maintains live skills visibility against demand and flags gaps.',ex:'e.g., flags a critical skills shortfall in one unit before the planning cycle.',v:'Plan capability, not just headcount.',a:'Co-pilot'},
+{id:'6.9',c:6,t:'Pay-equity & fairness audit',w:'Continuously audits compensation for same-work-different-pay gaps.',ex:'e.g., flags a disparity before it becomes litigation or regulatory exposure.',v:'Defuse a legal and reputational risk before it detonates.',a:'Co-pilot'},
+// 7 Finance, Capital & Deal-Making
+{id:'7.1',c:7,t:'Financial performance & variance oversight',w:'Explains variances, trends, and their drivers in plain language.',ex:'e.g., traces a $4M gross-margin miss to two SKUs and an FX move.',v:'Understand the numbers without waiting on finance.',a:'Co-pilot'},
+{id:'7.2',c:7,t:'FP&A forecasting agent',w:'Runs continuous rolling forecasts and tests what-if scenarios on demand.',ex:'e.g., deployments report 25-40% better forecast accuracy and budget cycles down ~33%.',v:'Forecasts that update themselves, with the drivers explained.',a:'Co-pilot'},
+{id:'7.3',c:7,t:'Capital allocation modeling',w:'Compares where to deploy capital across build, buy, and invest with risk-adjusted returns.',ex:'e.g., ranks five investments and shows what each crowds out.',v:'Allocate for the future, not just report the past.',a:'Co-pilot'},
+{id:'7.4',c:7,t:'M&A deal engine',w:'Screens targets, synthesises the data room into risks and red flags, and sanity-checks valuation in one pipeline.',ex:'e.g., PwC with Harvey compressed diligence from ~2 weeks to ~3 days; screens 200 targets down to 8.',v:'Run corporate development at deal speed without missing the landmine.',a:'Co-pilot'},
+{id:'7.5',c:7,t:'Investor & analyst Q&A simulation',w:'Generates the toughest likely questions and drafts answers before earnings or a raise.',ex:'e.g., red-teams the earnings script the way a short-seller would.',v:'Never caught flat-footed on the call.',a:'Co-pilot'},
+{id:'7.6',c:7,t:'Autonomous AP & invoice agent',w:'Matches invoices to POs and receipts, detects duplicates and fraud, and routes only exceptions.',ex:'e.g., autonomous AP agents reported ~80% ROI; catches a duplicate before the payment run.',v:'Touchless payables with leakage caught automatically.',a:'Autonomous'},
+{id:'7.7',c:7,t:'Collections & DSO-reduction agent',w:'Prioritises overdue accounts, predicts payment risk, and sequences tailored outreach.',ex:'e.g., 10-20 day DSO reduction; at $100M revenue every DSO day frees ~$274K of working capital.',v:'Pull cash forward without burning customer goodwill.',a:'Co-pilot'},
+{id:'7.8',c:7,t:'Financial-close agent',w:'Automates reconciliations and standard journal entries and flags anomalies.',ex:'e.g., investigates a bank-rec discrepancy and proposes the correcting entry overnight.',v:'Shrink the close and free finance for analysis.',a:'Co-pilot'},
+{id:'7.9',c:7,t:'Treasury, cash & FX agent',w:'Builds 13-week cash forecasts and funds shortfalls via the cheapest hedged route inside CFO-set rules.',ex:'e.g., funds a EUR subsidiary payroll short via the cheapest hedged route and logs the decision.',v:'Working capital and currency risk managed in real time.',a:'Co-pilot'},
+{id:'7.10',c:7,t:'Cash, runway & covenant watch',w:'Monitors cash position, runway, and covenant headroom and alerts on thresholds.',ex:'e.g., flags a likely covenant breach 30 days out.',v:'A financial early-warning system that never sleeps.',a:'Autonomous'},
+{id:'7.11',c:7,t:'Expense audit & policy enforcement',w:'Audits 100% of expenses against policy and flags violations for review.',ex:'e.g., ~80% less manual review time; flags a duplicated travel claim before reimbursement.',v:'Full coverage and consistent enforcement, not spot checks.',a:'Autonomous'},
+// 8 Customers, Growth & Markets
+{id:'8.1',c:8,t:'Key-account intelligence',w:'Maintains live dossiers on top customers: health, risks, and growth openings.',ex:'e.g., flags a top-20 account trending toward churn and why.',v:'Protect and expand the accounts that carry the business.',a:'Autonomous'},
+{id:'8.2',c:8,t:'Service-to-sales & deflection agent',w:'Resolves tier-1 customer service end-to-end and surfaces upsell moments, escalating only hard cases.',ex:'e.g., Klarna’s assistant handled two-thirds of chats, cut resolution from 11 min to under 2, ~$40M impact.',v:'Scale service volume while turning support into revenue.',a:'Co-pilot'},
+{id:'8.3',c:8,t:'AI SDR & lead-nurture agent',w:'Qualifies inbound and reactivates dormant leads without adding headcount.',ex:'e.g., a Salesforce internal SDR agent worked 43,000 leads, booked 360 meetings, and uncovered $1.7M pipeline.',v:'More qualified pipeline without more reps.',a:'Co-pilot'},
+{id:'8.4',c:8,t:'Advisor & rep personalization co-pilot',w:'Drafts account-specific client messages at scale so reps respond personally, not generically.',ex:'e.g., JPMorgan wealth advisors sent portfolio-specific notes during volatility, tied to +20% gross sales.',v:'Personal touch at a scale humans cannot match.',a:'Co-pilot'},
+{id:'8.5',c:8,t:'Deal-risk & forecast-accuracy agent',w:'Analyses pipeline health and deal velocity, flags stalling deals, and recommends the next play.',ex:'e.g., flags a six-figure deal gone quiet for 14 days and the move to revive it.',v:'Revenue foresight, weeks earlier.',a:'Co-pilot'},
+{id:'8.6',c:8,t:'Personalization-at-scale agent',w:'Tailors offers and content to individual customers across channels in real time.',ex:'e.g., Starbucks Deep Brew personalises for 27.6M members (+34% spend); Coca-Cola saw +36% revenue.',v:'Personalisation leaders are 3x likelier to beat revenue goals.',a:'Co-pilot'},
+{id:'8.7',c:8,t:'Content-production & brand-execution agent',w:'Generates on-brand assets per persona and funnel stage and repurposes top performers across channels.',ex:'e.g., turns one winning case study into 12 channel-ready variants in an afternoon.',v:'More relevant output at lower acquisition cost.',a:'Co-pilot'},
+{id:'8.8',c:8,t:'Conversational commerce assistant',w:'Replaces keyword search with a conversational, personalised shopping and planning experience.',ex:'e.g., Walmart’s Sparky users carry ~35% higher average order value, with units purchased quadrupling in a quarter.',v:'A new, higher-converting front door to revenue.',a:'Co-pilot'},
+{id:'8.9',c:8,t:'Negotiation prep & counterparty strategy',w:'Maps a counterpart’s interests, BATNA, and likely tactics and builds your concession tree for named deals.',ex:'e.g., a concession map before a major renewal.',v:'Walk into the negotiation with leverage.',a:'Assist'},
+{id:'8.10',c:8,t:'Media, PR & narrative control',w:'Drafts talking points, anticipates journalist questions, and monitors coverage.',ex:'e.g., drafts holding lines and tracks pickup in real time during a story.',v:'Shape the narrative instead of reacting to it.',a:'Co-pilot'},
+{id:'8.11',c:8,t:'Investor & partner relationship management',w:'Tracks investor and alliance interactions, concerns, commitments, and renewal dates.',ex:'e.g., never miss an investor follow-up between raises, or a partner renewal date.',v:'A calm cap table and partnerships that deliver.',a:'Co-pilot'},
+{id:'8.12',c:8,t:'Brand-safety & disinformation defense',w:'Monitors where ads land and where the brand is mentioned, scoring source quality and pulling unsafe placements.',ex:'e.g., blocklists a misinformation site mid-campaign and reallocates the spend.',v:'Protect brand equity and ad spend at machine speed.',a:'Autonomous'},
+// 9 Product, Operations & Supply Chain
+{id:'9.1',c:9,t:'Product & innovation portfolio review',w:'Tracks the R&D and product pipeline: bets, stage-gates, and where each initiative stands.',ex:'e.g., a current view of every initiative’s stage and risk.',v:'Steer the innovation portfolio with a live picture.',a:'Co-pilot'},
+{id:'9.2',c:9,t:'Autonomous pricing & margin manager',w:'Continuously tests elasticity and re-prices SKU-by-SKU within guardrails instead of blanket discounting.',ex:'e.g., AI pricing delivers +2-5% revenue and +5-10% margin; reprices to a competitor cut overnight.',v:'Pull one of the highest-leverage profit levers, continuously.',a:'Co-pilot'},
+{id:'9.3',c:9,t:'Demand-sensing & inventory agent',w:'Fuses POS, weather, and event signals to rebalance inventory and trigger replenishment.',ex:'e.g., Walmart cut excess inventory ~20%; Unilever cut forecast error 30% and saved ~$300M.',v:'Avoid both the stockout and the costly overbuild.',a:'Autonomous'},
+{id:'9.4',c:9,t:'Production scheduling & OEE optimization',w:'Resequences jobs on disruption, triggers alternative routings, and updates ERP promised dates.',ex:'e.g., deployments report 15-25% OEE gains and 20-30% throughput improvement.',v:'Squeeze more output from the same assets.',a:'Co-pilot'},
+{id:'9.5',c:9,t:'Autonomous visual quality inspection',w:'Vision agents inspect every part in real time, flag defects, and learn new defect types in hours.',ex:'e.g., BMW cut defects 37%; Foxconn improved detection 80% at 99%+ accuracy.',v:'Catch quality slippage before the customer does.',a:'Autonomous'},
+{id:'9.6',c:9,t:'Factory & process digital twin',w:'A real-time twin simulates and validates every layout, robot path, and process change before anything physical moves.',ex:'e.g., BMW’s Regensburg twin cut changeover time ~30% and defects ~22%.',v:'De-risk operational change in simulation, not on the line.',a:'Co-pilot'},
+{id:'9.7',c:9,t:'Supplier & tail-spend sourcing agent',w:'Runs sourcing from demand to award, analyses supplier risk, and negotiates within guardrails.',ex:'e.g., 2-8% additional savings and 50-70% faster sourcing cycles; re-tenders auto-renewing tail spend.',v:'Capture savings on the long tail no human has time to chase.',a:'Co-pilot'},
+{id:'9.8',c:9,t:'Supply-chain geopolitics & tariff war-game',w:'Models tariff scenarios, route disruptions, and supplier-country risk against the actual bill of materials.',ex:'e.g., quantifies a new tariff’s per-SKU cost hit overnight and proposes the cheapest compliant reroute.',v:'Turn geopolitical shocks into pre-computed playbooks, not scrambles.',a:'Co-pilot'},
+{id:'9.9',c:9,t:'Generative R&D & discovery agent',w:'Designs and screens candidate designs or molecules and proposes the strongest to pursue.',ex:'e.g., Insilico’s AI-discovered drug reached Phase 2a at ~1/3 the time and ~1/10 the cost of traditional discovery.',v:'Compress the discovery cycle that defines competitive edge.',a:'Assist'},
+{id:'9.10',c:9,t:'Process-automation opportunity scanner',w:'Maps internal workflows and ranks which are ripe for agent automation by payback.',ex:'e.g., names the five processes with the fastest margin and FTE payback.',v:'Compound the AI dividend across the whole operation.',a:'Assist'},
+{id:'9.11',c:9,t:'Corporate real-estate & facilities optimization',w:'Combines occupancy and utilisation data with demand forecasting to recommend consolidations and lease timing.',ex:'e.g., models sublease vs consolidate vs renew on an under-used floor at lease renewal.',v:'Optimise one of the largest fixed-cost lines against real usage.',a:'Co-pilot'},
+{id:'9.12',c:9,t:'Logistics & customs-document agent',w:'Optimises delivery routes and auto-processes shipping and customs documentation.',ex:'e.g., DHL cut manual paperwork ~80% with document agents and reduced fuel via AI routing.',v:'Lower logistics cost and clear the paperwork bottleneck.',a:'Co-pilot'},
+{id:'9.13',c:9,t:'Energy procurement & demand-response agent',w:'Optimises power purchasing, demand-response, and on-site generation against real-time grid pricing.',ex:'e.g., recommends an on-site PPA when the interconnection queue can’t meet a compute expansion.',v:'Energy is now a continuity constraint, not just a sustainability line.',a:'Co-pilot'},
+{id:'9.14',c:9,t:'Regulated-industry documentation agent',w:'Auto-generates regulatory-grade documents (clinical, submission, compliance) from source data with traceability.',ex:'e.g., Novo Nordisk cut clinical study report generation from 10+ weeks to ~10 minutes.',v:'Collapse the documentation that gates time-to-market in regulated sectors.',a:'Co-pilot'},
+// 10 Technology, Engineering & IT
+{id:'10.1',c:10,t:'Software-engineering agent',w:'Writes, tests, and reviews code, with separate agents catching errors before merge.',ex:'e.g., Accenture saw PRs merged 50% faster with Copilot; Anthropic has Claude author ~80% of new production code.',v:'Ship faster with quality checks built into the loop.',a:'Co-pilot'},
+{id:'10.2',c:10,t:'IT-operations & AIOps agent',w:'Moves IT ops from reactive troubleshooting to predictive, automated remediation.',ex:'e.g., Gartner predicts 70% of enterprises will run agentic IT ops by 2029, up from ~17%.',v:'Fewer outages, lower cost-to-run.',a:'Co-pilot'},
+{id:'10.3',c:10,t:'Autonomous SOC & security-triage agent',w:'Triages phishing, identity, and cloud alerts, dismisses false positives, and escalates real threats.',ex:'e.g., St. Luke’s saved ~200 hours/month; Security Copilot raised verdict accuracy 77%.',v:'Clear the alert queue before analysts log in.',a:'Co-pilot'},
+{id:'10.4',c:10,t:'SRE & incident-response agent',w:'Investigates alerts, correlates signals, finds root cause, and coordinates remediation.',ex:'e.g., early adopters report MTTR improvements of 37-75%.',v:'Resolve incidents faster, with the timeline written for you.',a:'Co-pilot'},
+{id:'10.5',c:10,t:'Enterprise workflow orchestration',w:'Connects ERP, CRM, and BI to automate cross-system workflows end to end.',ex:'e.g., a demand signal becomes a triggered purchase order with no human step.',v:'Collapse multi-tool, multi-team handoffs into one flow.',a:'Co-pilot'},
+{id:'10.6',c:10,t:'Self-service BI & analytics agent',w:'Answers ambiguous natural-language data questions by disambiguating intent and picking the right tool.',ex:'e.g., turns "why did margin dip in EMEA?" into a queried, charted answer for a line manager.',v:'Extend analytics beyond the data team and cut time-to-insight.',a:'Co-pilot'},
+{id:'10.7',c:10,t:'Legacy modernization agent',w:'Autonomously migrates and refactors legacy codebases that have stalled for years.',ex:'e.g., Nubank reported ~20x cost savings and 12x efficiency on a migration with autonomous engineering.',v:'Unblock the modernisation backlog that throttles every other initiative.',a:'Co-pilot'},
+// 11 Governance, Risk, Legal & Crisis
+{id:'11.1',c:11,t:'Contract review & redlining',w:'Reviews contracts against your playbook, flags risky clauses, and proposes redlines ranked by risk.',ex:'e.g., ~50% faster cycle times; one team reported ~1,400 hours and ~$420K saved annually.',v:'Faster, safer contracting with fewer nasty surprises.',a:'Co-pilot'},
+{id:'11.2',c:11,t:'Contract-intelligence at scale',w:'Extracts key clauses and attributes across the entire contract portfolio.',ex:'e.g., JPMorgan’s COiN reviewed 12,000 agreements in seconds, work that consumed 360,000 lawyer-hours, cutting errors ~80%.',v:'Total visibility over obligations buried in the portfolio.',a:'Co-pilot'},
+{id:'11.3',c:11,t:'Continuous compliance monitoring',w:'Maps obligations such as GDPR, SOC 2, and sector rules and tracks audit readiness against them.',ex:'e.g., flags a new jurisdictional privacy requirement affecting a product launch.',v:'Stay ahead of the audit, not scrambling for it.',a:'Co-pilot'},
+{id:'11.4',c:11,t:'Living enterprise risk register',w:'Maintains board actions, top risks, and policy-gaps in one self-updating view with owners.',ex:'e.g., a risk register that is current, not a spreadsheet last touched at the offsite.',v:'Governance that does not quietly slip.',a:'Co-pilot'},
+{id:'11.5',c:11,t:'Continuous internal audit & controls',w:'Runs always-on controls testing across the full transaction population, not samples.',ex:'e.g., flags a segregation-of-duties breach the moment the journal entry posts.',v:'Catch control failures and fraud before close, not at year-end.',a:'Autonomous'},
+{id:'11.6',c:11,t:'Financial-crime & AML investigation agent',w:'Triages monitoring alerts, researches counterparties, and drafts SAR narratives.',ex:'e.g., targets the ~95% AML false-positive rate; assembles the case file before a human reviews (FIS with Anthropic).',v:'Higher-quality investigations at a fraction of the effort.',a:'Co-pilot'},
+{id:'11.7',c:11,t:'Legal request triage',w:'Classifies incoming legal matters, NDAs, claims, subpoenas, by severity and routes them.',ex:'e.g., approves a standard mutual NDA and escalates one with an embedded non-compete; 35-50% cycle-time cut.',v:'Point scarce legal bandwidth at what actually matters.',a:'Co-pilot'},
+{id:'11.8',c:11,t:'Transfer-pricing & tax-exposure agent',w:'Audits arm’s-length pricing from the inside out, simulating how a tax authority would challenge it.',ex:'e.g., stress-tests a new intercompany IP licence against current OECD positions before filing.',v:'Pre-empt enforcement on one of the largest tax exposures.',a:'Co-pilot'},
+{id:'11.9',c:11,t:'Shareholder-activism early-warning',w:'Monitors trading patterns, 13D/13F filings, and options flow to detect stake-building.',ex:'e.g., detects accumulation inside the 10-day Schedule 13D window and pre-drafts the defense playbook.',v:'Buy the board defensive lead time before a campaign goes public.',a:'Co-pilot'},
+{id:'11.10',c:11,t:'Crisis war-room & holding-statement engine',w:'Spins up structured incident response, timeline, stakeholders, decisions, and drafts on-message comms per audience.',ex:'e.g., assembles the fact-base and audience-specific holding lines in the first hour.',v:'Command the critical first hour of a crisis.',a:'Co-pilot'},
+{id:'11.11',c:11,t:'ESG & Scope-3 emissions reconciliation',w:'Estimates and reconciles hard-to-measure Scope-3 emissions, cross-checking supplier data against satellite-observed reality.',ex:'e.g., flags a supplier’s reported emissions diverging from observed before it lands in the annual report.',v:'Audit-ready carbon data ahead of tightening disclosure mandates.',a:'Co-pilot'},
+{id:'11.12',c:11,t:'Government-affairs & legislative intelligence',w:'Scans bills, hearings, and regulatory documents across jurisdictions with intent-based NLP and maps stakeholders.',ex:'e.g., flags a state bill that hits your product class under non-obvious wording and drafts the amendment play.',v:'Turn a reactive government-affairs function into predictive defense.',a:'Co-pilot'},
+{id:'11.13',c:11,t:'Patent & IP-landscape intelligence',w:'Mines patent databases continuously to map rival portfolios, white-space, and freedom-to-operate risk.',ex:'e.g., alerts R&D when a competitor files a blocking cluster near your roadmap.',v:'Protect first-mover advantage and licensing revenue.',a:'Co-pilot'},
+{id:'11.14',c:11,t:'Continuous third-party & vendor-risk monitoring',w:'Monitors vendors against contracts and public data continuously instead of one-off assessments.',ex:'e.g., EY took vendor-risk reports from ~50 hours to minutes; flags a covenant change 30 days before renewal.',v:'Catch supplier risk between review cycles, not after.',a:'Co-pilot'},
+// 12 Performance, Energy & Resilience
+{id:'12.1',c:12,t:'Energy & burnout-risk management',w:'Aligns demanding stretches with recovery and flags burnout-risk weeks ahead of time.',ex:'e.g., warns when three travel-heavy weeks stack against a board cycle.',v:'Sustain peak performance without breaking down.',a:'Co-pilot'},
+{id:'12.2',c:12,t:'Executive-longevity & screening protocol',w:'Manages screening cadence, tracks results, and coordinates specialists.',ex:'e.g., schedules and tracks the annual workup and chases the follow-ups.',v:'Stop letting your health be the neglected line item.',a:'Co-pilot'},
+{id:'12.3',c:12,t:'Sleep & recovery insights',w:'Interprets wearable data and suggests concrete adjustments.',ex:'e.g., links a poor-decision week to three nights under six hours of sleep.',v:'Protect the biological foundation of good judgment.',a:'Co-pilot'},
+{id:'12.4',c:12,t:'Focus & deep-work protection',w:'Guards cognitive bandwidth across the day, batching shallow work away from thinking time.',ex:'e.g., reclaims two 90-minute thinking blocks a week.',v:'Defend the time strategy actually requires.',a:'Co-pilot'},
+{id:'12.5',c:12,t:'Longevity execution agent',w:'Acts on health data: reschedules workouts, orders protocol-matched meals, and manages recovery.',ex:'e.g., concierge-grade health staff at near-zero cognitive load.',v:'Remove decision fatigue from staying healthy.',a:'Co-pilot'},
+// 13 Reputation, Brand & Influence
+{id:'13.1',c:13,t:'Thought-leadership content',w:'Drafts posts and op-eds in your voice from your ideas, talks, and the news cycle.',ex:'e.g., a LinkedIn post from a hallway remark, in your voice.',v:'Stay visible and relevant without it eating your week.',a:'Co-pilot'},
+{id:'13.2',c:13,t:'Signature keynote development',w:'Turns a strategic theme into a thesis-driven, story-led talk that advances your positioning.',ex:'e.g., builds a memorable keynote around one sharp argument, not generic platitudes.',v:'Command the stage with less prep.',a:'Co-pilot'},
+{id:'13.3',c:13,t:'Reputation & narrative monitoring',w:'Tracks how you are talked about across the web and press.',ex:'e.g., flags a critical article before it spreads.',v:'Manage your name proactively, not in damage control.',a:'Autonomous'},
+{id:'13.4',c:13,t:'Deepfake & impersonation defense',w:'Scans for cloned voice, synthetic video, and fake profiles and enforces out-of-band verification.',ex:'e.g., a 3-second voice clip can authorise a wire, so any voice request triggers verification.',v:'Protect against the fastest-growing executive fraud vector.',a:'Autonomous'},
+{id:'13.5',c:13,t:'Digital-footprint & family privacy',w:'Continuously removes your and your family’s PII from data brokers and people-search sites.',ex:'e.g., scrubs PII from 750+ broker sites to shrink targeting and doxxing risk.',v:'Reduce the attack surface for a high-value target.',a:'Autonomous'},
+{id:'13.6',c:13,t:'Speaking & platform scouting',w:'Finds and vets stages and shows that are actually worth your time.',ex:'e.g., the right rooms, not every room.',v:'Invest your voice where it earns the most return.',a:'Autonomous'},
+// 14 Learning & Judgment
+{id:'14.1',c:14,t:'Personal second brain',w:'A queryable memory of every decision, commitment, and relationship you have made.',ex:'e.g., "every promise I made this partner, and its status."',v:'Your own institutional memory, instantly searchable.',a:'Co-pilot'},
+{id:'14.2',c:14,t:'Closed-loop decision journal',w:'Logs your key decisions and compares predicted versus actual to sharpen your judgment.',ex:'e.g., shows you systematically overestimate launch timelines.',v:'Compound learning from your own track record.',a:'Co-pilot'},
+{id:'14.3',c:14,t:'AI leadership coach from your meetings',w:'Analyses your real meeting patterns, airtime, tone, interruptions, follow-through, and gives private feedback.',ex:'e.g., "you cut off your CFO in three of five meetings this week."',v:'Candid coaching without the cost or scheduling of a human coach.',a:'Co-pilot'},
+{id:'14.4',c:14,t:'Expert-on-call Q&A',w:'Explains any unfamiliar domain, a technology, a market, a regulation, at your level.',ex:'e.g., ramps you on a new regulation before the board call.',v:'Ramp on anything, fast.',a:'Assist'},
+{id:'14.5',c:14,t:'Skill practice & sparring',w:'Role-plays negotiations, interviews, and hard conversations so you can rehearse.',ex:'e.g., rehearse a layoff conversation before it is real.',v:'Practice before the moment is real.',a:'Assist'},
+{id:'14.6',c:14,t:'Curated learning & distillation',w:'Builds a learning plan on a topic you are developing and distils books and reports into takeaways.',ex:'e.g., the three ideas from a 300-page book that change your next move.',v:'Deliberate growth even with no spare time.',a:'Co-pilot'},
+// 15 Personal Operations, Family & Wealth
+{id:'15.1',c:15,t:'Family-office investment & entity orchestrator',w:'Monitors positions across multi-entity wealth, drafts IC memos, flags tax events, and answers questions across custodians.',ex:'e.g., real-time oversight of total net worth that once took staff weeks to assemble.',v:'Institutional discipline applied to private wealth, continuously.',a:'Co-pilot'},
+{id:'15.2',c:15,t:'Estate, trust & legacy coordination',w:'Organises documents, captures a letter of wishes, models wealth-transfer scenarios, and tracks advisor deadlines.',ex:'e.g., closes the gap between the legal documents and your actual intent.',v:'Steward responsibly what you have built.',a:'Assist'},
+{id:'15.3',c:15,t:'Private household & staff orchestration',w:'Coordinates household staff, vendors, properties, and concierge logistics from one hub.',ex:'e.g., runs the personal estate with company-grade rigour.',v:'A home and personal operation that runs itself.',a:'Autonomous'},
+{id:'15.4',c:15,t:'Personal finance & wealth admin',w:'Tracks personal bills, subscriptions, and advisor fees against mandate.',ex:'e.g., flags an advisor underperforming the agreed benchmark.',v:'Order and visibility in your personal finances.',a:'Co-pilot'},
+{id:'15.5',c:15,t:'Privacy-concierge logistics',w:'Books travel, reservations, and purchases under managed identities so your movements do not aggregate into a pattern.',ex:'e.g., a frictionless concierge life without a trackable trail.',v:'Live the convenience without leaving the data exhaust.',a:'Co-pilot'},
+{id:'15.6',c:15,t:'Family calendar & logistics',w:'Coordinates family events, children’s activities, and the household schedule.',ex:'e.g., be genuinely present at home, not just at work.',v:'Reclaim the family bandwidth the job erodes.',a:'Autonomous'},
+// 16 Orchestrating Your Agent Workforce
+{id:'16.1',c:16,t:'AI chief-of-staff orchestrator',w:'A persistent meta-agent that owns your operating cadence, routes work to specialist agents, and escalates only exceptions.',ex:'e.g., recovers 2-4 hours a day of coordination overhead.',v:'Collapse the layer between you and everything else.',a:'Co-pilot'},
+{id:'16.2',c:16,t:'Manager-agent over a specialist team',w:'Decomposes a goal, spins up specialist sub-agents, monitors them, and re-plans when they stall.',ex:'e.g., you set intent once; the manager agent runs the team.',v:'Delegate outcomes, not just tasks.',a:'Co-pilot'},
+{id:'16.3',c:16,t:'Overnight agent fleet',w:'A swarm works a backlog of research, analysis, and drafts while you sleep, writing learnings to shared memory.',ex:'e.g., wake to finished analyses and an org-brain that sharpened overnight.',v:'Capacity that compounds while you rest.',a:'Autonomous'},
+{id:'16.4',c:16,t:'Agent registry & lifecycle control',w:'A catalog of who can build, deploy, and retire agents across the company.',ex:'e.g., kills the "agentic shadow IT" of redundant, ungoverned bots.',v:'Stop sprawl and an expanding attack surface.',a:'Co-pilot'},
+{id:'16.5',c:16,t:'Agent ROI & cost governance',w:'Ties each agent deployment to outcomes and running cost, which at scale can exceed build cost.',ex:'e.g., closes the gap where only ~29% of executives can confidently measure agent ROI.',v:'Make the AI spend auditable, not diffuse.',a:'Co-pilot'},
+{id:'16.6',c:16,t:'Tiered autonomy & guardrails',w:'Classifies agents by autonomy and trust and assigns proportional oversight and escalation thresholds.',ex:'e.g., counters Gartner’s warning that uniform governance will sink ~40% of agentic projects.',v:'Right-sized control instead of one blunt rule.',a:'Assist'},
+{id:'16.7',c:16,t:'Agent certification & insurance',w:'Red-teams, scores, certifies, and insures your agents before they are granted money or authority.',ex:'e.g., lets you safely delegate spending and signing with liability backing.',v:'Delegate high-stakes autonomy without taking on blind risk.',a:'Co-pilot'},
+// 17 Autonomous Action & Agentic Commerce
+{id:'17.1',c:17,t:'Agentic procurement & purchasing',w:'Sources, books, and pays for things within your rules using agent-native payment rails.',ex:'e.g., Mastercard Agent Pay and Stripe ACP rails let an agent complete the buy, not just research it.',v:'Collapse "research, decide, buy" into a delegated outcome.',a:'Autonomous'},
+{id:'17.2',c:17,t:'Autonomous bill & vendor negotiation',w:'Calls and emails providers to haggle down bills, win refunds, and cancel dead subscriptions.',ex:'e.g., recovers leaked personal and household spend without you picking up the phone.',v:'Erase the digital chores and the leakage with them.',a:'Autonomous'},
+{id:'17.3',c:17,t:'Event-triggered autonomous playbooks',w:'Fire on real-world triggers and execute a pre-defined multi-step playbook.',ex:'e.g., a contract hits T-minus-30 and the renewal playbook runs itself.',v:'The org reacts in minutes to signals humans catch days late.',a:'Autonomous'},
+{id:'17.4',c:17,t:'Portal operator for API-less systems',w:'A vision and browser agent logs into government, bank, and supplier portals that have no API and completes filings.',ex:'e.g., files on a tax portal or a supplier extranet as a human would.',v:'Automate the long tail of bureaucracy integrations cannot reach.',a:'Co-pilot'},
+{id:'17.5',c:17,t:'Always-on voice chief of staff',w:'A realtime voice agent for hands-free capture, dictation, and routine calls between meetings.',ex:'e.g., dictate follow-ups in the car; it places the routine calls.',v:'Reclaim dead time and delegate by voice.',a:'Co-pilot'},
+{id:'17.6',c:17,t:'Agent-to-agent price discovery',w:'Transacts directly with vendors’ agents in emerging marketplaces to source, compare, and buy.',ex:'e.g., compresses procurement and surfaces pricing humans would not bother to hunt for.',v:'Machine-speed sourcing on the open agent economy.',a:'Autonomous'},
+{id:'17.7',c:17,t:'Autonomous personal-lines brokerage',w:'Sources, compares, and binds your complex personal and business insurance.',ex:'e.g., coverage decisions in hours instead of advisor-gated weeks.',v:'Remove a high-friction, advisor-gated chore.',a:'Co-pilot'},
+// 18 Simulation, Foresight & Rehearsal
+{id:'18.1',c:18,t:'Executive digital twin & decision stand-in',w:'A clone agent trained on your voice, writing, and decisions triages routine calls and drafts in your judgment-style.',ex:'e.g., attends low-stakes meetings and pre-screens "what would the CEO decide" questions.',v:'Multiply your presence; review only the edge cases.',a:'Co-pilot'},
+{id:'18.2',c:18,t:'World-model pre-mortem simulation',w:'Simulates the second-order consequences of a strategic move before you commit.',ex:'e.g., predicts how a price change ripples into churn and margin.',v:'Surface failure modes at zero real-world cost.',a:'Co-pilot'},
+{id:'18.3',c:18,t:'Synthetic stakeholder panel',w:'A simulated population of agent-personas, board, customers, regulators, reacts to a message or policy before it ships.',ex:'e.g., A/B-test a sensitive announcement in private and detect the blowback.',v:'Pressure-test in private, not in public.',a:'Co-pilot'},
+{id:'18.4',c:18,t:'AI board of advisors',w:'A standing panel of modeled expert personas you convene to pressure-test a decision on demand.',ex:'e.g., a hardened CFO, a general counsel, and a devil’s advocate, on call.',v:'World-class challenge before a real board sees the idea.',a:'Assist'},
+{id:'18.5',c:18,t:'Counterparty modeling & negotiation rehearsal',w:'Models the other side’s beliefs and incentives and rehearses your responses against an agent playing them.',ex:'e.g., war-game an activist investor or a key renewal before the room.',v:'Walk in having already played the other party.',a:'Assist'},
+{id:'18.6',c:18,t:'Competitive war-gaming',w:'Simulates competitor moves and counter-moves over multiple rounds against a proposed strategy.',ex:'e.g., plays the incumbent’s likely retaliation before a market entry.',v:'Test strategy in a microworld with no real-world downside.',a:'Co-pilot'},
+{id:'18.7',c:18,t:'Regulatory & scenario stress-testing',w:'Models how a regulatory or macro shift would hit the business and pre-computes the response.',ex:'e.g., pre-computes the impact of a new disclosure mandate across the business.',v:'See the regulatory wave before it breaks.',a:'Co-pilot'},
+// 19 Durable Memory & Decision Provenance
+{id:'19.1',c:19,t:'Decision provenance & accountability ledger',w:'A tamper-evident log of each material decision, its rationale, inputs, and which parts were AI-assisted versus human.',ex:'e.g., a defensible record for boards, regulators, and litigation.',v:'Audit trail and private record of why you decided what you did.',a:'Autonomous'},
+{id:'19.2',c:19,t:'Lifelong relationship memory graph',w:'Captures every preference and commitment per contact and primes you before any touchpoint.',ex:'e.g., never forget a personal detail across thousands of relationships.',v:'Every conversation feels like you forgot nothing.',a:'Autonomous'},
+{id:'19.3',c:19,t:'Personal knowledge graph & temporal recall',w:'Auto-structures your meetings, decisions, and relationships into a queryable graph with time-awareness.',ex:'e.g., "every commitment to this partner, and how it changed over the year."',v:'Total, structured recall of your professional history.',a:'Co-pilot'},
+{id:'19.4',c:19,t:'Skill-library compounding',w:'Distils each successful delegated task into a reusable, named capability the agent retrieves later.',ex:'e.g., your agent gets faster and cheaper at recurring work the longer you use it.',v:'Delegation that improves itself over time.',a:'Autonomous'},
+{id:'19.5',c:19,t:'Knowledge & biography succession',w:'Continuously captures your reasoning and institutional memory into a structured base for successors or legacy.',ex:'e.g., preserves the tacit knowledge that otherwise walks out at transition.',v:'Keep the irreplaceable knowledge that leaves at exit.',a:'Co-pilot'},
+// 20 Agent Trust, Security & Control
+{id:'20.1',c:20,t:'Enterprise AI usage policy & oversight',w:'Drafts and monitors where agents run across the org and under what guardrails.',ex:'e.g., ~80% of organisations still lack mature agentic governance (Deloitte).',v:'Show the board you govern AI, not merely adopt it.',a:'Co-pilot'},
+{id:'20.2',c:20,t:'Agent permission & access control',w:'Grants verifiable, scoped authority that any sub-agents inherit, with intent-verification at each hop.',ex:'e.g., an agent can read the CRM but cannot move money without sign-off.',v:'Delegate to autonomous agents without losing control of scope.',a:'Co-pilot'},
+{id:'20.3',c:20,t:'Agent red-teaming & evaluation',w:'Adversarially tests agents before and during deployment for unsafe behaviour.',ex:'e.g., catches prompt-injection and unsafe tool use before launch.',v:'Find the failure in the lab, not in production.',a:'Co-pilot'},
+{id:'20.4',c:20,t:'Agent memory-integrity & leak defense',w:'Guards persistent agent memory against poisoning, leakage, and unauthorised edits.',ex:'e.g., protects the profile that increasingly is your delegated identity.',v:'Protect the memory that your agents act on.',a:'Autonomous'},
+{id:'20.5',c:20,t:'Human-in-the-loop escalation design',w:'Calibrated confidence routes low-confidence items to you and acts autonomously on the rest.',ex:'e.g., Klarna’s over-automation forced a rehire, so escalation is designed in up front.',v:'Trustworthy autonomy: you see only what needs you.',a:'Co-pilot'},
+// 21 The Agentic Enterprise
+{id:'21.1',c:21,t:'Agent workforce architect',w:'Designs the org’s human-versus-agent division of labour and which processes get rebuilt around agents.',ex:'e.g., McKinsey finds workflow redesigners are 3.6x likelier to hit over 5% EBIT impact.',v:'Capture the real value lever: redesign, not bolt-on.',a:'Assist'},
+{id:'21.2',c:21,t:'Hybrid headcount & capacity planning',w:'Plans capacity across what people do, what agents do, and how both learn, including "agent headcount."',ex:'e.g., models which six roles shift from doer to agent-supervisor within 18 months.',v:'Manage a blended workforce, not just hire humans.',a:'Co-pilot'},
+{id:'21.3',c:21,t:'Decision-rights redesign',w:'Defines where agents should prevail and where humans must intervene, including the cost of being wrong.',ex:'e.g., makes "who decides" explicit before an incident forces the question.',v:'Settle accountability before autonomy scales.',a:'Assist'},
+{id:'21.4',c:21,t:'Change management for human-agent cohabitation',w:'Leads the cultural shift to a human-plus-agent mindset: trust, champions, and managing fear.',ex:'e.g., ~28% of executives cite lack of trust as the top barrier to AI value.',v:'Attack the real bottleneck: adoption, not technology.',a:'Assist'},
+{id:'21.5',c:21,t:'Lighthouse transformation sponsorship',w:'Personally sponsors one or two end-to-end agentic rebuilds as proof points before scaling.',ex:'e.g., CEO sponsorship is the biggest predictor of escaping pilot purgatory.',v:'Turn pilots into proof the rest of the org will follow.',a:'Assist'},
+{id:'21.6',c:21,t:'Net-new business models via agents',w:'Uses agents to launch new revenue lines, productising expertise as agent-APIs or pay-per-use.',ex:'e.g., "services-as-software" offerings competitors cannot yet ship.',v:'Shift the AI mandate from cost-cutting to top-line moats.',a:'Assist'},
+{id:'21.7',c:21,t:'Board-level agentic AI strategy',w:'Briefs and aligns the board on agentic strategy and names a single accountable owner.',ex:'e.g., governance starts with a name, not a framework.',v:'Satisfy rising board concern over control and accountability.',a:'Co-pilot'},
+{id:'21.8',c:21,t:'Agent-native architecture & data productization',w:'Sponsors the shift from human-navigated systems to machine-readable interfaces and reusable data products.',ex:'e.g., the bet that decides whether agents can run core processes at scale.',v:'Build the substrate agents need, or stall on fragmented data.',a:'Assist'},
+// 22 Personal Inbox, Capture & Admin
+{id:'22.1',c:22,t:'Voice-note brain-dump capture',w:'Fire a half-formed idea by voice or text anytime; it transcribes, expands, and files it organised into your notes.',ex:'Telegram voice to Whisper to Notion; catches a 2am idea before it is lost.',v:'Never lose a shower-thought again.',a:'Autonomous'},
+{id:'22.2',c:22,t:'Drop-and-forget document filer',w:'Drop any invoice, contract, or PDF into a chat and it renames it and files it to the right cloud folder.',ex:'Telegram to Google Drive, renamed with month-year and sender.',v:'Kills "I will file it later."',a:'Autonomous'},
+{id:'22.3',c:22,t:'Email attachment auto-archive',w:'Every incoming attachment is auto-saved to a cloud folder by sender and type.',ex:'Gmail to Google Drive or Dropbox, filtered by sender.',v:'Nothing important stays buried in email.',a:'Autonomous'},
+{id:'22.4',c:22,t:'Starred-email to task',w:'Star an email and it becomes a task card in your to-do app.',ex:'Gmail star to Todoist or Trello.',v:'Your inbox stops being your task list.',a:'Autonomous'},
+{id:'22.5',c:22,t:'One-message email drafter',w:'Tell the assistant "email Maya I will be 15 minutes late" and it composes and queues the message for review.',ex:'chat to GPT to Gmail draft.',v:'Clear email without opening your inbox.',a:'Co-pilot'},
+{id:'22.6',c:22,t:'Natural-language calendar control',w:'"Remind me to call John at 2pm" or "what is on Thursday?" creates events and checks availability by chat.',ex:'Telegram to Google Calendar.',v:'No fumbling with a tiny on-screen keyboard.',a:'Co-pilot'},
+{id:'22.7',c:22,t:'Unread-chat catch-up summary',w:'Condenses unread Slack, Discord, or WhatsApp into a short catch-up so you re-enter without scrolling.',ex:'channel history to LLM digest.',v:'Skip the scrollback after a focus block.',a:'Co-pilot'},
+// 23 Personal Knowledge & Learning
+{id:'23.1',c:23,t:'Personalised morning news digest',w:'Your chosen feeds are read overnight, summarised, importance-ranked, and delivered as one briefing to your phone.',ex:'RSS to Gemini to WhatsApp or Telegram.',v:'Skim 30 sources in two minutes, no doomscroll.',a:'Autonomous'},
+{id:'23.2',c:23,t:'YouTube-to-notes summarizer',w:'Feeds a video transcript to AI and returns timestamped, section-by-section notes you can skim instead of watching.',ex:'transcript node to LLM.',v:'Reclaim hours of watch time.',a:'Autonomous'},
+{id:'23.3',c:23,t:'Newsletter-to-second-brain pipeline',w:'Auto-fetches emails from chosen senders, summarises them, and writes clean Markdown notes into your vault.',ex:'Gmail to AI to Obsidian, hands-free.',v:'Passive knowledge capture while you sleep.',a:'Autonomous'},
+{id:'23.4',c:23,t:'Personal knowledge base (RAG)',w:'Drop links, tweets, and articles into chat and it builds a searchable library you can question conversationally.',ex:'chat to vector store; "what did I read about X?"',v:'A private, queryable memory of everything you read.',a:'Co-pilot'},
+{id:'23.5',c:23,t:'Research reading companion',w:'Fetches papers by ID, compares abstracts, and summarises the trending ones in your field.',ex:'arXiv and Hugging Face trending to AI summary.',v:'Stay on top of a field without reading every PDF.',a:'Co-pilot'},
+{id:'23.6',c:23,t:'Topic & subreddit daily digest',w:'Summarises new posts from chosen subreddits and new videos from followed channels into one daily read.',ex:'Reddit and YouTube to daily digest.',v:'Stay current without the rabbit hole.',a:'Autonomous'},
+{id:'23.7',c:23,t:'Highlights-to-flashcard drafter',w:'Turns your Readwise or Kindle highlights into Anki question-and-answer cards automatically.',ex:'Readwise Ghostreader to Obsidian to AnkiConnect, nightly.',v:'Reading converts to long-term memory with no manual cards.',a:'Autonomous'},
+{id:'23.8',c:23,t:'Bulk flashcard factory with audio',w:'Batch-generates study cards from a word or note list and attaches pronunciation audio per card.',ex:'anki-llm CLI with a local or cloud model plus TTS.',v:'Hundreds of vocab cards in one command.',a:'Autonomous'},
+{id:'23.9',c:23,t:'PDF-to-deck study prep',w:'Extracts the key claims from a textbook chapter or lecture PDF into a ready-to-import review deck.',ex:'PDF to LLM to Anki deck before exams.',v:'Dense PDFs become reviewable cards in minutes.',a:'Co-pilot'},
+{id:'23.10',c:23,t:'Adaptive spaced-repetition bot',w:'Schedules reviews of facts you add and sends the next card right when you would forget, in your chat app.',ex:'Telegram SRS bot respecting timezone and quiet hours.',v:'Reviews land in the app you already check.',a:'Autonomous'},
+// 24 Personal Money & Life Logistics
+{id:'24.1',c:24,t:'Voice expense logger',w:'Say "12 euros lunch" and it transcribes, categorises, and appends the spend to your sheet, confirming back.',ex:'Telegram voice to AssemblyAI to Google Sheets.',v:'Log spend in five seconds from your phone.',a:'Autonomous'},
+{id:'24.2',c:24,t:'Bills & budget watchdog',w:'Monitors recurring bills, alerts before charges hit, and warns when category spending nears your threshold.',ex:'watches due dates and balances.',v:'Avoid late fees and quiet overspending.',a:'Autonomous'},
+{id:'24.3',c:24,t:'Price-drop watchlist',w:'A weekly check monitors a personal product list and flags any price drop.',ex:'ChatGPT scheduled task on a watchlist.',v:'Never miss a deal, ten-minute setup.',a:'Autonomous'},
+{id:'24.4',c:24,t:'Package-tracking dashboard',w:'Scrapes tracking numbers from confirmation emails and watches delivery status across carriers.',ex:'email to multi-carrier status feed.',v:'One feed for every incoming delivery.',a:'Autonomous'},
+{id:'24.5',c:24,t:'Weekly meal planner & grocery list',w:'Builds a week of meals from your preferences and an aisle-sorted shopping list to a shared doc.',ex:'prefs to Notion or Google Doc list.',v:'Removes the weekly "what is for dinner."',a:'Co-pilot'},
+{id:'24.6',c:24,t:'Family calendar & household assistant',w:'Merges every family member’s calendar into one briefing, scans messages for new appointments, tracks supplies.',ex:'shared calendars to morning brief.',v:'One source of truth for a busy household.',a:'Autonomous'},
+// 25 Solo Brand, Content & Job Hunt
+{id:'25.1',c:25,t:'Content repurposing engine',w:'One blog post or video auto-generates a LinkedIn post, an X thread, and a newsletter blurb.',ex:'YouTube or RSS to GPT to Google Docs.',v:'One piece of work feeds every channel.',a:'Co-pilot'},
+{id:'25.2',c:25,t:'Social cross-posting',w:'Publish once and it auto-distributes across your channels through a buffer queue.',ex:'RSS to Buffer, LinkedIn, X.',v:'Keep a personal brand active with no manual reposting.',a:'Autonomous'},
+{id:'25.3',c:25,t:'Personal-brand writer crew',w:'A crew of coach, writer, and critic agents drafts and refines posts in your voice.',ex:'CrewAI sequential agents with a critique loop.',v:'Consistent posting without writer’s block.',a:'Co-pilot'},
+{id:'25.4',c:25,t:'Auto-apply job hunter & tracker',w:'Pulls roles, submits applications across boards, and tracks each one’s status so follow-ups never slip.',ex:'Google Sheets to LinkedIn and Indeed plus Gmail.',v:'Kills the repetitive job-search admin.',a:'Co-pilot'},
+{id:'25.5',c:25,t:'CV-to-job matching crew',w:'Vectorises your CV, matches it against open positions, and drafts tailored applications.',ex:'CrewAI vector search plus writer agents.',v:'Targeted applications instead of spray-and-pray.',a:'Co-pilot'},
+// 26 Build-Your-Own Assistant & Agents
+{id:'26.1',c:26,t:'Messaging-app personal assistant',w:'One chat routes any request to the right backend, email, calendar, tasks, notes, via a manager plus sub-agents.',ex:'Telegram to a supervisor agent over Gmail, Calendar, Notion.',v:'Run your whole digital life from one thread.',a:'Co-pilot'},
+{id:'26.2',c:26,t:'Custom morning brief',w:'A scheduled run pulls weather, your first meetings, top news, and pending tasks and texts you one briefing.',ex:'cron OpenClaw skill to Telegram at 7am.',v:'Start the day informed before opening an app.',a:'Autonomous'},
+{id:'26.3',c:26,t:'Phone-call voice agent',w:'Reach your agent by placing or receiving an actual phone call for answers, updates, and alerts hands-free.',ex:'two-way voice calls plus SMS.',v:'Agent access without a screen, useful while driving.',a:'Co-pilot'},
+{id:'26.4',c:26,t:'Habit tracker & accountability coach',w:'Proactive daily check-ins track habits, keep streaks, and adapt tone to whether you are on or off track.',ex:'scheduled Telegram or SMS nudges.',v:'A built-in accountability partner.',a:'Autonomous'},
+{id:'26.5',c:26,t:'Health & symptom tracker',w:'Logs food and symptoms over time to surface likely triggers, with scheduled check-in reminders.',ex:'chat logging plus pattern detection.',v:'Spot diet and health patterns without journaling.',a:'Co-pilot'},
+{id:'26.6',c:26,t:'Trip-planner crew',w:'A crew of role-playing agents compares destinations against your budget and interests and outputs a day-by-day itinerary.',ex:'CrewAI city-selector, local-expert, itinerary agents.',v:'A researched trip plan without tab-juggling.',a:'Co-pilot'},
+{id:'26.7',c:26,t:'Self-hosted local agent (OpenClaw-style)',w:'A local-first personal agent runs on your own machine over a messaging app, with skills as portable Markdown files and your own model keys.',ex:'OpenClaw plus ClawHub skills; memory as plain Markdown.',v:'Full personal automation with your data staying local.',a:'Co-pilot'},
+{id:'26.8',c:26,t:'Personal decision queue',w:'Pre-processes your pending decisions each morning into a clear question with two or three options, pros and cons, and a recommendation.',ex:'AI over your second brain; you still choose.',v:'Cuts daily decision fatigue.',a:'Co-pilot'},
+// 27 Freelance & Side-Hustle Ops
+{id:'27.1',c:27,t:'Tiered invoice payment-chaser',w:'Polls your payment gateway and fires escalating reminders until an invoice is paid, then stops the moment it clears.',ex:'Stripe to n8n schedule to Gmail: gentle, due-date, then overdue.',v:'Get paid without nagging.',a:'Autonomous'},
+{id:'27.2',c:27,t:'Paid-to-PDF invoice issuer',w:'On a successful charge, generates a branded PDF invoice or receipt and emails it to the client.',ex:'Stripe trigger to PDF to Gmail.',v:'Instant paperwork, zero manual issuing.',a:'Autonomous'},
+{id:'27.3',c:27,t:'One-trigger client onboarding chain',w:'A won deal sends the contract for e-sign, spins up the folder and project board, and books the kickoff call.',ex:'CRM to PandaDoc plus Drive plus Trello plus Calendar.',v:'A signed client fully set up in minutes.',a:'Co-pilot'},
+{id:'27.4',c:27,t:'AI proposal & quote drafter',w:'A new lead row prompts an LLM to draft a tailored proposal onto their page for your review.',ex:'Notion lead to GPT to draft proposal.',v:'First-draft proposals in seconds.',a:'Co-pilot'},
+{id:'27.5',c:27,t:'Calendly no-show rescue',w:'A no-show fires an immediate rebook link, then a spaced second nudge if there is no reply.',ex:'Calendly no-show trigger to email plus delayed SMS.',v:'Recover lost consult bookings.',a:'Autonomous'},
+{id:'27.6',c:27,t:'Calendar-to-timesheet builder',w:'Classifies your calendar events, emails, and commits by client and appends ready-to-bill timesheet rows.',ex:'Calendar, Gmail, GitHub to AI classify to Sheets.',v:'Accurate billable hours with no stopwatch.',a:'Co-pilot'},
+{id:'27.7',c:27,t:'Bookkeeping auto-poster',w:'Every payment becomes a categorised accounting record, deduping the customer first.',ex:'Stripe to QuickBooks sales receipt.',v:'Books stay current with no data entry.',a:'Autonomous'},
+{id:'27.8',c:27,t:'Order-to-fulfillment notice',w:'A new Etsy, Shopify, or Gumroad order emails the buyer a confirmation and hands you a packing task with line items.',ex:'store webhook to n8n to buyer email plus task.',v:'Never miss or fumble a small-shop order.',a:'Autonomous'},
+{id:'27.9',c:27,t:'Testimonial & review harvester',w:'On project completion, waits a set delay then sends a personalised review request and logs it so you never double-ask.',ex:'project-done to Zapier delay to request form.',v:'A steady stream of social proof, hands-off.',a:'Autonomous'},
+{id:'27.10',c:27,t:'Client CRM follow-up nudges',w:'Watches client threads where you are awaiting a reply and nudges you to follow up after a set time.',ex:'Gmail to AI to a reminder, with your approval.',v:'Never drop a warm client or prospect.',a:'Co-pilot'},
+// 28 Web Watchers & Browser Agents
+{id:'28.1',c:28,t:'Rental listing sniper',w:'A scheduled scrape of a rental watchlist dedupes against what you have seen and alerts you to genuinely new listings within seconds.',ex:'scraper to n8n to dedup to Telegram.',v:'Beat other renters to fresh listings.',a:'Autonomous'},
+{id:'28.2',c:28,t:'Marketplace & used-car watcher',w:'Diff-and-alert on a saved make, model, and price band across marketplaces.',ex:'page-diff to alert on new or price-dropped matches.',v:'First to the good deal.',a:'Autonomous'},
+{id:'28.3',c:28,t:'Reservation & ticket grabber',w:'Polls Resy, OpenTable, or a ticket page for your slot and alerts or auto-books the instant one opens.',ex:'dual-platform poller to alert or auto-book.',v:'Snag impossible reservations and drops.',a:'Co-pilot'},
+{id:'28.4',c:28,t:'Flight-price & award-seat watcher',w:'Monitors specific routes and dates for fare drops or award-seat availability and alerts when a target opens.',ex:'flights-tracker plus seats.aero to notify.',v:'Book the right seat the moment it appears.',a:'Autonomous'},
+{id:'28.5',c:28,t:'Webpage-change sentry',w:'Point it at any URL (waitlist, government slot, gig board) and it alerts only on a meaningful change.',ex:'Firecrawl page-diff to Gmail or Telegram.',v:'Stop manually refreshing pages.',a:'Autonomous'},
+{id:'28.6',c:28,t:'Personal-vault form-filler',w:'A browser agent fills repetitive online forms end-to-end from your data vault, pulling secrets securely from a password manager.',ex:'Skyvern plus a password-manager vault.',v:'Kill repetitive typing across the web.',a:'Co-pilot'},
+{id:'28.7',c:28,t:'Application autofiller from your docs',w:'A local-LLM browser extension auto-answers application questions from your CV and portfolio, keeping data on-device.',ex:'ai-autofill extension with local RAG.',v:'Blast through repetitive applications privately.',a:'Co-pilot'},
+{id:'28.8',c:28,t:'Repetitive web-chore agent',w:'Navigates a known site to complete a recurring chore: flight check-in, monthly invoice downloads, or re-entering the same data.',ex:'vision browser agent: navigate, login, act, download.',v:'Offload brittle, repetitive web errands.',a:'Co-pilot'},
+// 29 Home, Health & Reflection
+{id:'29.1',c:29,t:'Weather-aware plant watering',w:'Checks each plant’s schedule against the local forecast (skipping before rain) and pings you with a one-tap done button.',ex:'n8n plus OpenWeather plus Telegram webhook.',v:'Plants survive; rain-days do not waste effort.',a:'Autonomous'},
+{id:'29.2',c:29,t:'Reorder-level pantry restocker',w:'Scans your pantry list each evening and emails a shop-ready list of items at or below their reorder threshold.',ex:'n8n cron to Notion query to email.',v:'Never run out of staples.',a:'Autonomous'},
+{id:'29.3',c:29,t:'Sleep-event home routine',w:'When your sleep tracker reports sleep onset, the home kills lights, drops the thermostat, and starts white noise, reversing on wake.',ex:'Sleep as Android to Home Assistant triggers.',v:'The bedroom adjusts to real sleep, not a clock.',a:'Autonomous'},
+{id:'29.4',c:29,t:'Training-aware morning routine',w:'Yesterday’s workout log branches today’s home and alarm routine, with extra recovery on hard-training days.',ex:'Hevy logs to Home Assistant template logic.',v:'Home reacts to training load, not a static schedule.',a:'Autonomous'},
+{id:'29.5',c:29,t:'Voice-to-structured journal',w:'Speak a brain-dump and it transcribes, summarises, and saves a structured daily entry with a diagram of the ideas.',ex:'Obsidian Scribe: Whisper plus GPT to a note.',v:'Rambling reflection becomes a searchable journal.',a:'Co-pilot'},
+{id:'29.6',c:29,t:'Weekly-review generator',w:'Assembles last week’s calendar, completed tasks, and notes into an AI-written review with wins, themes, and next-week priorities.',ex:'n8n Sunday cron to LLM to email.',v:'A real weekly review happens even when you would skip it.',a:'Autonomous'},
+// 30 Personal Dev & Maker
+{id:'30.1',c:30,t:'Standup from git commits',w:'Reads commits across your personal repos and writes a standup report, weekly recap, or blog draft.',ex:'gitrecap --week to a Slack or Discord webhook.',v:'"What did I actually ship" answered automatically.',a:'Autonomous'},
+{id:'30.2',c:30,t:'In-chat standup via MCP',w:'Your assistant pulls commits from multiple repos and narrates a natural standup on demand inside chat.',ex:'gitstandup-mcp to your AI assistant.',v:'Standup notes without leaving the editor.',a:'Co-pilot'},
+{id:'30.3',c:30,t:'Self-review on your own repo',w:'Runs a structured, senior-style review pass on your diff before you merge, flagging error handling and complexity.',ex:'OpenClaw autoreview / simplify-and-harden skill.',v:'Catch sloppy code when you have no teammate.',a:'Co-pilot'},
+{id:'30.4',c:30,t:'PR-webhook reviewer',w:'Fires on a pull request, reads the changed files in context, and posts inline review comments automatically.',ex:'GitHub webhook to a ClawHub pr-reviewer skill.',v:'Every side-project PR gets a review.',a:'Autonomous'},
+{id:'30.5',c:30,t:'Dependency release watcher',w:'Monitors the repos you depend on and feeds new releases and security fixes into your reader.',ex:'github-release-rss-feed to Feedly or Inoreader.',v:'Know the moment a library you rely on ships.',a:'Autonomous'}
+];
+
+const A_CLASS = {'Assist':'b-assist','Co-pilot':'b-copilot','Autonomous':'b-auto'};
+const TIER_COLOR = {t1:'var(--t1)',t2:'var(--t2)',t3:'var(--t3)',t4:'var(--t4)',t5:'var(--t5)',t6:'var(--t6)',t7:'var(--t5)'};
+
+document.getElementById('s-cases').textContent = CASES.length;
+document.getElementById('s-cats').textContent = CATS.length;
+
+const tn = document.getElementById('tiernav');
+TIERS.forEach(tr=>{
+  const lab=document.createElement('div'); lab.className='tierlabel'; lab.style.color=tr.color; lab.textContent=tr.label; tn.appendChild(lab);
+  const chips=document.createElement('div'); chips.className='chips';
+  CATS.filter(c=>c.tier===tr.id).forEach(c=>{
+    const n=CASES.filter(x=>x.c===c.n).length;
+    const chip=document.createElement('a'); chip.className='chip'; chip.href='#cat'+c.n;
+    chip.innerHTML='<span class="dot" style="background:'+TIER_COLOR[tr.id]+'"></span>'+c.n+'. '+c.name+' <span class="n">'+n+'</span>';
+    chips.appendChild(chip);
+  });
+  tn.appendChild(chips);
+});
+
+const catsEl=document.getElementById('cats');
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const af=document.querySelector('#autofilter button.on').dataset.a;
+  catsEl.innerHTML=''; let shown=0;
+  CATS.forEach(cat=>{
+    let items=CASES.filter(x=>x.c===cat.n);
+    if(af!=='all') items=items.filter(x=>x.a===af);
+    if(q) items=items.filter(x=>(x.t+' '+x.w+' '+x.ex+' '+x.v+' '+cat.name).toLowerCase().includes(q));
+    if(!items.length) return;
+    shown+=items.length;
+    const tier=TIERS.find(t=>t.id===cat.tier);
+    const tierLabel=tier.label.split('·')[0].trim();
+    const sec=document.createElement('section'); sec.className='cat'; sec.id='cat'+cat.n;
+    sec.innerHTML='<div class="cat-head">'+
+      '<span class="cat-tierbadge" style="background:'+TIER_COLOR[cat.tier]+'">'+tierLabel+'</span>'+
+      '<span class="cat-num">'+cat.n+'</span>'+
+      '<h2>'+cat.name+'</h2>'+
+      '<span class="cat-rule">'+cat.rule+'</span></div>';
+    const grid=document.createElement('div'); grid.className='grid';
+    items.forEach(x=>{
+      const card=document.createElement('div'); card.className='card';
+      card.innerHTML='<div class="top"><span class="id">'+x.id+'</span>'+
+        '<span class="badge '+A_CLASS[x.a]+'">'+x.a+'</span></div>'+
+        '<h3>'+x.t+'</h3>'+
+        '<p class="what">'+x.w+'</p>'+
+        '<p class="ex">'+x.ex+'</p>'+
+        '<div class="value"><b>Why it matters:</b> '+x.v+'</div>';
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid); catsEl.appendChild(sec);
+  });
+  document.getElementById('empty').style.display=shown?'none':'block';
+  document.getElementById('countlive').textContent=shown===CASES.length?CASES.length+' use cases':shown+' of '+CASES.length+' shown';
+}
+document.querySelectorAll('#autofilter button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#autofilter button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); render();
+}));
+
+// ---- Bibliography ----
+const SOURCES = {
+'Business cases, ROI & proof points':[
+['Seizing the Agentic AI Advantage','McKinsey QuantumBlack','https://www.mckinsey.com/capabilities/quantumblack/our-insights/seizing-the-agentic-ai-advantage'],
+['Scaling Agentic AI for Operational Breakthroughs','McKinsey','https://www.mckinsey.com/capabilities/operations/our-insights/scaling-agentic-ai-for-operational-breakthroughs'],
+['From Dashboards to Decisions (retail merchants)','McKinsey','https://www.mckinsey.com/industries/retail/our-insights/from-dashboards-to-decisions-empowering-merchants-with-agentic-ai'],
+['An AI Power Play (energy, Vistra $23M)','McKinsey','https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/an-ai-power-play-fueling-the-next-wave-of-innovation-in-the-energy-sector'],
+['The Widening AI Value Gap 2025','BCG','https://www.bcg.com/publications/2025/are-you-generating-value-from-ai-the-widening-gap'],
+['State of the Art of Agentic AI Transformation 2025','Bain','https://www.bain.com/insights/state-of-the-art-of-agentic-ai-transformation-technology-report-2025/'],
+['40% of Apps Will Feature Task-Specific Agents by 2026','Gartner','https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025'],
+['Over 40% of Agentic AI Projects Canceled by 2027','Gartner','https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027'],
+['State of GenAI in the Enterprise','Deloitte','https://www.deloitte.com/global/en/issues/generative-ai/state-of-ai-in-enterprise.html'],
+['Agentic AI Spend / $22.3T AI Impact by 2030','IDC','https://my.idc.com/getdoc.jsp?containerId=prUS53765225'],
+['AI Index 2025: Economy','Stanford HAI','https://hai.stanford.edu/ai-index/2025-ai-index-report/economy'],
+['Klarna AI Assistant (work of 700 agents)','OpenAI / Klarna','https://openai.com/index/klarna/'],
+['Agentforce Metrics & $1B ARR','Salesforce','https://www.salesforce.com/agentforce/metrics/'],
+['JPMorgan COiN (360,000 lawyer-hours)','Bloomberg / ABA Journal','https://www.abajournal.com/news/article/jpmorgan_chase_uses_tech_to_save_360000_hours_of_annual_work_by_lawyers_and'],
+['JPMorgan LLM Suite (450+ use cases)','Tearsheet','https://tearsheet.co/artificial-intelligence/jpmorgan-chases-gen-ai-implementation-450-use-cases-and-lessons-learned/'],
+['AI @ Morgan Stanley Debrief','Morgan Stanley','https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch'],
+['BNY Eliza Platform','OpenAI','https://openai.com/index/bny/'],
+['Citi AI Cuts Account-Opening Times','Reuters','https://www.reuters.com/business/finance/citigroup-says-ai-helps-speed-account-openings-systems-upgrades-2026-04-08/'],
+['CommBank Real-Time Fraud Agent','Commonwealth Bank','https://www.commbank.com.au/articles/newsroom/2026/04/ai-agent-spots-fraud-in-real-time.html'],
+['Walmart Supply-Chain AI (-20% inventory)','Supply Chain Dive','https://www.supplychaindive.com/news/4-walmart-supply-chain-ai-uses/760891/'],
+['BMW Group Digital Twin & Quality','NVIDIA','https://www.nvidia.com/en-us/case-studies/bmw-group-develop/'],
+['Unilever Demand-Sensing (~$300M saved)','Unilever','https://www.unilever.com/news/news-search/2025/how-ai-is-transforming-unilever-ice-creams-end-to-end-supply-chain/'],
+['Insilico Medicine (AI drug to Phase 2a)','NVIDIA / Nature Medicine','https://blogs.nvidia.com/blog/insilico-medicine-uses-generative-ai-to-accelerate-drug-discovery/'],
+['DeepMind Wind Energy (+20% value)','Google DeepMind','https://deepmind.google/discover/blog/machine-learning-can-boost-the-value-of-wind-energy/'],
+['Abridge Ambient Clinical Documentation','Fierce Healthcare','https://www.fiercehealthcare.com/ai-and-machine-learning/abridge-scores-250m-series-d-ambient-ai-tech-now-use-100-health-systems'],
+['GitHub Copilot Enterprise Impact Study','GitHub / Accenture','https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-in-the-enterprise-with-accenture/'],
+['Anthropic: ~80% of New Code by Claude','VentureBeat','https://venturebeat.com/technology/anthropic-says-80-of-its-new-production-code-is-now-authored-by-claude-how-your-enterprise-can-keep-up'],
+['Microsoft Security Copilot Agents','Microsoft','https://www.microsoft.com/en-us/security/blog/2025/03/24/microsoft-unveils-microsoft-security-copilot-agents-and-new-protections-for-ai/'],
+['FIS Agentic AI for Financial Crimes','FIS / Anthropic','https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-brings-agentic-ai-to-banking-with-anthropic-starting-with-financial-crimes'],
+['AI Due Diligence for M&A','Harvey','https://www.harvey.ai/blog/ai-due-diligence-for-m-and-a'],
+['Big 4 AI Agents (EY, KPMG, Deloitte, PwC)','ChatFin','https://chatfin.ai/blog/big-4-ai-agents-ey-kpmg-deloitte-pwc-finance-teams-2026/'],
+['Walmart Sparky (+35% AOV)','Digital Commerce 360','https://www.digitalcommerce360.com/2026/05/22/walmart-sparky-agent-ai-sales-supply-chain/'],
+['Agentic AI for Treasury (2026 CFO guide)','Nilus','https://www.nilus.com/post/what-is-agentic-ai-for-treasury-a-2026-definitive-guide'],
+['CFO Blueprint for DSO Reduction','Emagia','https://www.emagia.com/blog/the-cfos-blueprint-for-dso-reduction/'],
+['M365 Copilot Total Economic Impact','Forrester / Microsoft','https://marketingassets.microsoft.com/gdc/gdc70WbNv/original'],
+['AI for Public Affairs','Quorum','https://www.quorum.us/solutions/ai-public-affairs/']
+],
+'Research papers & academic labs':[
+['Persistent Memory & User Profiles for Long-term Agents','arXiv 2510.07925','https://arxiv.org/html/2510.07925v1'],
+['PersonalAI: Knowledge-Graph Storage & Retrieval','arXiv 2506.17001','https://arxiv.org/abs/2506.17001'],
+['Simulating 1,052 Individuals Accurately','Stanford HAI','https://hai.stanford.edu/news/ai-agents-simulate-1052-individuals-personalities-impressive-accuracy'],
+['Orchestrating Human-AI Teams: The Manager Agent','arXiv 2510.02557','https://arxiv.org/html/2510.02557v1'],
+['Multi-Agent Orchestration for Incident Response','arXiv 2511.15755','https://arxiv.org/abs/2511.15755'],
+['AgenticPay: Multi-Agent Negotiation','arXiv 2602.06008','https://arxiv.org/abs/2602.06008'],
+['ToMAP: Theory-of-Mind Persuader Agents','arXiv 2505.22961','https://arxiv.org/html/2505.22961'],
+['World Models / Counterfactual Simulation','arXiv 2505.17801','https://arxiv.org/pdf/2505.17801'],
+['A Survey of Self-Evolving Agents','arXiv 2507.21046','https://arxiv.org/html/2507.21046v4'],
+['The 2025 AI Agent Index (autonomy & safety)','arXiv 2602.17753','https://arxiv.org/html/2602.17753v1'],
+['SentinelAgent: Intent-Verified Delegation','arXiv 2604.02767','https://arxiv.org/pdf/2604.02767'],
+['An Economy of AI Agents / Magentic Marketplace','arXiv 2509.01063','https://arxiv.org/pdf/2509.01063']
+],
+'Repositories, frameworks & institutional':[
+['awesome-ai-agents-2026 (300+ agents map)','GitHub','https://github.com/caramaschiHG/awesome-ai-agents-2026'],
+['Sentient — proactive self-hosted assistant','GitHub','https://github.com/existence-master/Sentient'],
+['Skyvern — vision-based computer-use agent','GitHub','https://github.com/Skyvern-AI/skyvern'],
+['Letta (MemGPT) — stateful memory','GitHub','https://github.com/letta-ai/letta'],
+['Composio — 1000+ agent toolkits','GitHub','https://github.com/ComposioHQ/composio'],
+['The Agentic Organization','McKinsey','https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-agentic-organization-contours-of-the-next-paradigm-for-the-ai-era'],
+['The Emerging Agentic Enterprise','BCG x MIT SMR','https://sloanreview.mit.edu/article/agentic-ai-at-scale-redefining-management-for-a-superhuman-workforce/'],
+['2025: The Year the Frontier Firm Is Born','Microsoft WorkLab','https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born']
+],
+'Venture, practitioner & domain':[
+['The Rise of Computer Use & Agentic Coworkers','a16z','https://a16z.com/the-rise-of-computer-use-and-agentic-coworkers/'],
+['AI Ascent 2026','Sequoia Capital','https://www.sequoiacap.com/article/ai-ascent-2026/'],
+['How I Built a Personal Board of Directors with GenAI','MIT SMR','https://sloanreview.mit.edu/article/how-i-built-a-personal-board-of-directors-with-genai/'],
+['10 Lessons Building for Agentic Commerce','Stripe','https://stripe.com/blog/10-lessons'],
+['Agent Pay for Machines (M2M rails)','Mastercard','https://www.mastercard.com/us/en/news-and-trends/press/2026/june/mastercard-launches-agent-pay-for-machines.html'],
+['Agentic AI for Family Offices','Masttro','https://masttro.com/insights/agentic-ai-family-offices'],
+['Voice Cloning Is the New BEC (deepfake fraud)','CybelAngel','https://cybelangel.com/blog/deepfake-ceo-fraud-how-voice-cloning-targets-us-executives/'],
+['AI-Powered Transfer-Pricing Enforcement','Bloomberg Tax','https://news.bloombergtax.com/tax-insights-and-commentary/ai-powered-transfer-pricing-enforcement-should-rouse-mnes-to-act'],
+['Reduce Executive Digital Footprints','DeleteMe','https://joindeleteme.com/business/digital-footprint-reduction/'],
+['Klarna Rehiring Caveat (workload-equivalence)','Entrepreneur','https://www.entrepreneur.com/business-news/klarna-says-its-ai-assistant-does-the-work-of-700-people/470405']
+],
+'Maker & individual automation (Tier 6)':[
+['14 Popular Ways to Use Zapier','Zapier','https://zapier.com/blog/popular-zaps/'],
+['Generate Email Summaries with AI','Zapier','https://zapier.com/blog/generate-email-summaries-with-ai/'],
+['Personal Productivity Workflows (597 templates)','n8n','https://n8n.io/workflows/categories/personal-productivity/'],
+['Personal Life Manager "Jackie" (voice AI)','n8n','https://n8n.io/workflows/8237-personal-life-manager-with-telegram-google-services-and-voice-enabled-ai/'],
+['Track & Query Expenses via Telegram','n8n','https://n8n.io/workflows/10290-track-and-query-expenses-via-telegram-with-gpt-41-mini-and-google-sheets/'],
+['Automated Job Applications & Status Tracking','n8n','https://n8n.io/workflows/5906-automated-job-applications-and-status-tracking-with-linkedin-indeed-and-google-sheets/'],
+['Summarize YouTube Videos from Transcript','n8n','https://n8n.io/workflows/2736-summarize-youtube-videos-from-transcript/'],
+['What Is OpenClaw? Complete Guide','Milvus','https://milvus.io/blog/openclaw-formerly-clawdbot-moltbot-explained-a-complete-guide-to-the-autonomous-ai-agent.md'],
+['OpenClaw Explained: The Free AI Agent Going Viral','KDnuggets','https://www.kdnuggets.com/openclaw-explained-the-free-ai-agent-tool-going-viral-already-in-2026'],
+['awesome-openclaw-usecases (30k stars)','GitHub / hesamsheikh','https://github.com/hesamsheikh/awesome-openclaw-usecases'],
+['35 Ways People Automate Work & Life with OpenClaw','TechStartups','https://techstartups.com/2026/02/12/openclaw-is-going-viral-the-1-use-case-and-35-ways-people-automate-work-and-life-with-it/'],
+['CrewAI Official Examples (crews & flows)','CrewAI','https://docs.crewai.com/en/examples/example'],
+['crewAI-examples (trip, job-match, email crews)','GitHub / crewAIInc','https://github.com/crewAIInc/crewAI-examples/tree/main/crews'],
+['personal-ai-assistant (hierarchical multi-agent)','GitHub / kaymen99','https://github.com/kaymen99/personal-ai-assistant'],
+['How I Built a Personal AI Assistant','Substack (via LinkedIn)','https://aiblewmymind.substack.com/p/how-i-built-an-ai-personal-assistant'],
+['I Use ChatGPT to Track Amazon Price Drops','Tom’s Guide','https://www.tomsguide.com/ai/i-use-chatgpt-to-track-amazon-price-drops-now-i-never-miss-a-deal'],
+['Automated Invoice Workflow with Smart Reminders','n8n','https://n8n.io/workflows/6515-automated-invoice-workflow-with-smart-reminders-using-gpt-4-stripe-and-google-workspace/'],
+['How a Freelancer Automated Client Onboarding','Zapier','https://zapier.com/blog/shweta-dawar-automate-client-onboarding/'],
+['AI Timesheet Generator (Gmail, Calendar, GitHub)','n8n','https://n8n.io/workflows/5396-ai-timesheet-generator-with-gmail-calendar-and-github-to-google-sheets/'],
+['Skyvern — vision + LLM browser agent','GitHub / Skyvern-AI','https://github.com/skyvern-ai/skyvern'],
+['Never Miss a Reservation: Booking Bot (Resy/OpenTable)','DEV','https://dev.to/dilutedev/never-miss-a-reservation-again-building-an-automated-restaurant-booking-bot-1mag'],
+['Readwise Highlights to Anki with GPT-4 & n8n','Latenode Community','https://community.latenode.com/t/converting-readwise-highlights-into-anki-cards-automatically-with-gpt-4-and-n8n/3894'],
+['Auto-drafting Reading Flashcards (Readwise + Obsidian)','riddle.press','https://riddle.press/auto-drafting-flashcards/'],
+['anki-llm — bulk LLM flashcards + TTS','GitHub / raine','https://github.com/raine/anki-llm'],
+['Plant Care Reminder (OpenWeather, Sheets, Telegram)','n8n','https://n8n.io/workflows/9953-plant-care-reminder-with-openweather-sheets-and-telegram/'],
+['gitrecap — standups & recaps from git history','GitHub','https://github.com/aaaaorg/gitrecap'],
+['awesome-openclaw-skills (autoreview, pr-reviewer)','GitHub / VoltAgent','https://github.com/VoltAgent/awesome-openclaw-skills'],
+['obsidian-scribe — voice notes to structured entries','GitHub / Mikodin','https://github.com/Mikodin/obsidian-scribe'],
+['github-release-rss-feed — watch starred repos','GitHub / gaul','https://github.com/gaul/github-release-rss-feed']
+]
+};
+function renderBiblio(){
+  const host=document.getElementById('biblist'); let total=0;
+  Object.keys(SOURCES).forEach(g=>{
+    const items=SOURCES[g]; total+=items.length;
+    const grp=document.createElement('div'); grp.className='bibgroup';
+    grp.innerHTML='<h3>'+g+' ('+items.length+')</h3>';
+    const list=document.createElement('div'); list.className='biblist';
+    items.forEach(([title,src,url])=>{
+      const d=document.createElement('div'); d.className='bibitem';
+      d.innerHTML='<a href="'+url+'" target="_blank" rel="noopener">'+title+'</a><br><span class="src">'+src+'</span>';
+      list.appendChild(d);
+    });
+    grp.appendChild(list); host.appendChild(grp);
+  });
+  document.getElementById('bib-count').textContent=total;
+  document.getElementById('s-fr').textContent=total;
+}
+renderBiblio();
+document.getElementById('search').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
